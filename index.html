@@ -493,21 +493,18 @@ footer strong {
 
 <script>
 (function () {
-    try {
-        const savedTheme = localStorage.getItem("cod-theme");
-        const systemPrefersLight = window.matchMedia(
-            "(prefers-color-scheme: light)"
-        ).matches;
+    const themePreference = window.matchMedia(
+        "(prefers-color-scheme: light)"
+    );
 
-        if (savedTheme === "light" || savedTheme === "dark") {
-            document.documentElement.dataset.theme = savedTheme;
-        } else {
-            document.documentElement.dataset.theme =
-                systemPrefersLight ? "light" : "dark";
-        }
-    } catch (error) {
-        document.documentElement.dataset.theme = "dark";
+    function updateTheme() {
+        document.documentElement.dataset.theme =
+            themePreference.matches ? "light" : "dark";
     }
+
+    updateTheme();
+
+    themePreference.addEventListener("change", updateTheme);
 })();
 </script>
 
