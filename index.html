@@ -8,7 +8,6 @@
 <title>Chukwunenye Oluebube Divine | Business Manager & Techpreneur</title>
 
 <meta name="description" content="Discover Chukwunenye Oluebube Divine, Nigerian business manager, digital entrepreneur, techpreneur, web developer and Founder & CEO of DE ØFFICIAL.">
-
 <meta name="author" content="Chukwunenye Oluebube Divine">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#101827">
@@ -40,7 +39,7 @@
     "Web Developer",
     "Web Designer"
   ],
-  "founder": {
+  "worksFor": {
     "@type": "Organization",
     "name": "DE ØFFICIAL",
     "url": "https://lionparcellogistics.github.io/de-official-website/"
@@ -62,6 +61,7 @@
 
 <style>
 :root {
+    color-scheme: dark;
     --bg: #101827;
     --surface: #192538;
     --surface2: #202f43;
@@ -69,6 +69,23 @@
     --muted: #b5bfcc;
     --gold: #d6ae58;
     --line: rgba(255,255,255,.12);
+    --header-bg: rgba(16,24,39,.96);
+    --placeholder: linear-gradient(145deg,#263d56,#172335);
+    --portrait-bg: linear-gradient(135deg,#263d56,#111b2a);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface2: #edf1f7;
+    --text: #172338;
+    --muted: #586579;
+    --gold: #a87920;
+    --line: rgba(23,35,56,.14);
+    --header-bg: rgba(255,255,255,.96);
+    --placeholder: linear-gradient(145deg,#e6edf6,#d7e1ee);
+    --portrait-bg: linear-gradient(135deg,#e4edf8,#cbd9e9);
 }
 
 * {
@@ -87,6 +104,7 @@ body {
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     line-height: 1.7;
+    transition: background .3s ease, color .3s ease;
 }
 
 a {
@@ -102,7 +120,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(16,24,39,.96);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--line);
     backdrop-filter: blur(15px);
 }
@@ -110,11 +128,11 @@ header {
 .nav-container {
     max-width: 1150px;
     margin: auto;
-    padding: 17px 22px;
+    padding: 15px 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
 }
 
 .brand {
@@ -122,6 +140,7 @@ header {
     color: var(--gold);
     font-size: 19px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 nav {
@@ -139,13 +158,34 @@ nav a:hover {
     color: var(--gold);
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-button,
+.menu-button {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+.theme-button:hover,
+.menu-button:hover {
+    background: var(--gold);
+    color: #101827;
+}
+
 .menu-button {
     display: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    padding: 7px 12px;
-    border-radius: 6px;
 }
 
 .container {
@@ -163,8 +203,7 @@ section {
     display: flex;
     align-items: center;
     text-align: center;
-    background:
-      radial-gradient(ellipse at top, rgba(214,174,88,.12), transparent 55%);
+    background: radial-gradient(ellipse at top, rgba(214,174,88,.12), transparent 55%);
 }
 
 .hero-content {
@@ -178,7 +217,7 @@ section {
     border-radius: 50%;
     border: 3px solid var(--gold);
     margin: 0 auto 28px;
-    background: linear-gradient(135deg,#263d56,#111b2a);
+    background: var(--portrait-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -332,7 +371,7 @@ h3 {
 
 .photo-placeholder {
     aspect-ratio: 4 / 5;
-    background: linear-gradient(145deg,#263d56,#172335);
+    background: var(--placeholder);
     border: 1px solid var(--line);
     border-radius: 9px;
     display: flex;
@@ -345,7 +384,7 @@ h3 {
 
 .video-placeholder {
     aspect-ratio: 16 / 9;
-    background: linear-gradient(145deg,#263d56,#172335);
+    background: var(--placeholder);
     border: 1px solid var(--line);
     border-radius: 9px;
     display: flex;
@@ -414,6 +453,25 @@ footer strong {
 }
 
 @media(max-width:520px) {
+    .nav-container {
+        padding: 13px 12px;
+        gap: 8px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .theme-button,
+    .menu-button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
     section {
         padding: 65px 0;
     }
@@ -431,17 +489,29 @@ footer strong {
     }
 }
 </style>
+
+<script>
+(function () {
+    try {
+        const savedTheme = localStorage.getItem("cod-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+            document.documentElement.dataset.theme = savedTheme;
+        } else {
+            document.documentElement.dataset.theme = "dark";
+        }
+    } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+    }
+})();
+</script>
 </head>
 
 <body>
 
 <header>
     <div class="nav-container">
-        <a class="brand" href="#home">COD.</a>
 
-        <button class="menu-button" onclick="toggleMenu()">
-            ☰ Menu
-        </button>
+        <a class="brand" href="#home">COD.</a>
 
         <nav id="navigation">
             <a href="#home">Home</a>
@@ -452,6 +522,21 @@ footer strong {
             <a href="#videos">Videos</a>
             <a href="#contact">Contact</a>
         </nav>
+
+        <div class="header-actions">
+            <button
+                class="theme-button"
+                id="themeToggle"
+                type="button"
+                aria-label="Switch to light mode">
+                ☀️ Light
+            </button>
+
+            <button class="menu-button" onclick="toggleMenu()">
+                ☰ Menu
+            </button>
+        </div>
+
     </div>
 </header>
 
@@ -486,6 +571,7 @@ footer strong {
             <a class="btn btn-primary" href="#about">Discover My Story</a>
             <a class="btn btn-outline" href="#projects">Explore My Work</a>
         </div>
+
     </div>
 </section>
 
@@ -574,6 +660,7 @@ footer strong {
                     <span>Founder & CEO</span>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -665,6 +752,7 @@ footer strong {
                     digital business support and technology-driven
                     solutions.
                 </p>
+
                 <a class="project-link"
                    href="https://lionparcellogistics.github.io/de-official-website/"
                    target="_blank" rel="noopener">
@@ -679,6 +767,7 @@ footer strong {
                     on digital shipment registration,
                     consignment verification and tracking.
                 </p>
+
                 <a class="project-link"
                    href="https://lion-parcel-logistics-sqb6.netlify.app/"
                    target="_blank" rel="noopener">
@@ -693,6 +782,7 @@ footer strong {
                     digital platforms and technology
                     opportunities.
                 </p>
+
                 <span class="project-link">More projects to come</span>
             </div>
 
@@ -712,6 +802,7 @@ footer strong {
         </p>
 
         <div class="grid">
+
             <div class="photo-placeholder">
                 Executive Portrait<br>Photo coming soon
             </div>
@@ -723,6 +814,7 @@ footer strong {
             <div class="photo-placeholder">
                 Lifestyle & Personal<br>Photo coming soon
             </div>
+
         </div>
     </div>
 </section>
@@ -739,6 +831,7 @@ footer strong {
         </p>
 
         <div class="grid">
+
             <div>
                 <div class="video-placeholder">
                     ▶ Introduction Video
@@ -762,6 +855,7 @@ footer strong {
                 <h3>Projects & Innovation</h3>
                 <p class="section-intro">Video coming soon.</p>
             </div>
+
         </div>
     </div>
 </section>
@@ -782,6 +876,7 @@ footer strong {
             <h3>Professional Contact</h3>
 
             <div class="contact-links">
+
                 <a class="btn btn-primary"
                    href="mailto:oluebubedivine44@gmail.com">
                    Send Email
@@ -804,14 +899,18 @@ footer strong {
                    target="_blank" rel="noopener">
                    Telegram
                 </a>
+
             </div>
 
             <br>
 
             <p>
-                Company: <a class="gold"
-                href="https://lionparcellogistics.github.io/de-official-website/"
-                target="_blank" rel="noopener">DE ØFFICIAL</a>
+                Company:
+                <a class="gold"
+                   href="https://lionparcellogistics.github.io/de-official-website/"
+                   target="_blank" rel="noopener">
+                   DE ØFFICIAL
+                </a>
             </p>
         </div>
     </div>
@@ -834,6 +933,37 @@ document.querySelectorAll("#navigation a").forEach(link => {
         document.getElementById("navigation").classList.remove("open");
     });
 });
+
+const themeToggle = document.getElementById("themeToggle");
+
+function updateThemeButton() {
+    const currentTheme = document.documentElement.dataset.theme;
+
+    if (currentTheme === "light") {
+        themeToggle.innerHTML = "🌙 Dark";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    } else {
+        themeToggle.innerHTML = "☀️ Light";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    }
+}
+
+themeToggle.addEventListener("click", function () {
+    const currentTheme = document.documentElement.dataset.theme;
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = newTheme;
+
+    try {
+        localStorage.setItem("cod-theme", newTheme);
+    } catch (error) {
+        // Theme still works for this visit if storage is unavailable.
+    }
+
+    updateThemeButton();
+});
+
+updateThemeButton();
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
