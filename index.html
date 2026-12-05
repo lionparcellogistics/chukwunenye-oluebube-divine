@@ -490,20 +490,27 @@ footer strong {
 }
 </style>
 
+
 <script>
 (function () {
     try {
         const savedTheme = localStorage.getItem("cod-theme");
+        const systemPrefersLight = window.matchMedia(
+            "(prefers-color-scheme: light)"
+        ).matches;
+
         if (savedTheme === "light" || savedTheme === "dark") {
             document.documentElement.dataset.theme = savedTheme;
         } else {
-            document.documentElement.dataset.theme = "dark";
+            document.documentElement.dataset.theme =
+                systemPrefersLight ? "light" : "dark";
         }
     } catch (error) {
         document.documentElement.dataset.theme = "dark";
     }
 })();
 </script>
+
 </head>
 
 <body>
